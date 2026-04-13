@@ -125,7 +125,21 @@ html, body, [class*="css"], [data-testid="stAppViewContainer"] {
 
 /* Streamlit selectbox */
 [data-testid="stSelectbox"] label { font-size:0.78rem !important; font-weight:700 !important; color:#64748B !important; text-transform:uppercase !important; letter-spacing:0.06em !important; }
-[data-testid="stSelectbox"] > div > div { border-radius: 10px !important; border: 1px solid #E2E8F0 !important; font-size: 0.88rem !important; background: #F8FAFD !important; }
+[data-testid="stSelectbox"] [data-baseweb="select"] > div { 
+    border-radius: 10px !important; 
+    border: 1px solid #E2E8F0 !important; 
+    font-size: 0.88rem !important; 
+    background-color: white !important;
+    color: #1E293B !important; /* Texto oscuro */
+}
+[data-testid="stSelectbox"] [data-testid="stMarkdownContainer"] p {
+    color: #1E293B !important; /* Asegura que el texto seleccionado sea oscuro */
+    font-weight: 600;
+}
+/* Forzar color de texto dentro del input de búsqueda si existe */
+input[data-testid="stSelectbox"] {
+    color: #1E293B !important;
+}
 
 /* Pulse animation for selector hint */
 @keyframes pulse-hint {
