@@ -126,6 +126,18 @@ html, body, [class*="css"], [data-testid="stAppViewContainer"] {
 /* Streamlit selectbox */
 [data-testid="stSelectbox"] label { font-size:0.78rem !important; font-weight:700 !important; color:#64748B !important; text-transform:uppercase !important; letter-spacing:0.06em !important; }
 [data-testid="stSelectbox"] > div > div { border-radius: 10px !important; border: 1px solid #E2E8F0 !important; font-size: 0.88rem !important; background: #F8FAFD !important; }
+
+/* Pulse animation for selector hint */
+@keyframes pulse-hint {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+.selector-hint {
+    color: #3B82F6; font-size: 0.8rem; font-weight: 700; 
+    margin-bottom: 8px; display: block;
+    animation: pulse-hint 2s infinite ease-in-out;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -284,7 +296,8 @@ with col_sidebar:
     st.markdown('<div class="left-sidebar">', unsafe_allow_html=True)
 
     # --- Selector de País ---
-    st.markdown('<p class="sidebar-title">🔍 Selecciona un País</p>', unsafe_allow_html=True)
+    st.markdown('<p class="sidebar-title">🔍 Configuración</p>', unsafe_allow_html=True)
+    st.markdown('<span class="selector-hint">👉 Haz click aquí para cambiar país</span>', unsafe_allow_html=True)
     default_idx = all_countries.index("Colombia") if "Colombia" in all_countries else 0
     selected_country = st.selectbox("País", options=all_countries, index=default_idx, label_visibility="collapsed")
 
